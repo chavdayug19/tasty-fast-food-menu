@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { menuCategories, type MenuLanguage } from "./menu-data";
 
 const translations = {
@@ -10,6 +11,8 @@ const translations = {
     allCategories: "All",
     categoryLabel: "Categories",
     itemCount: "items",
+    itemLabel: "Item",
+    priceLabel: "Price",
     priceNote: "Prices in Indian rupees (₹)",
     unavailableNote: "— No price listed",
     uncertainItemNote: "* Item name is unclear in the source menu photo.",
@@ -21,6 +24,8 @@ const translations = {
     allCategories: "બધું",
     categoryLabel: "વિભાગો",
     itemCount: "વાનગીઓ",
+    itemLabel: "વાનગી",
+    priceLabel: "કિંમત",
     priceNote: "કિંમત ભારતીય રૂપિયામાં (₹)",
     unavailableNote: "— કિંમત આપેલી નથી",
     uncertainItemNote: "* મૂળ મેનૂના ફોટામાં આ વાનગીનું નામ સ્પષ્ટ નથી.",
@@ -37,11 +42,18 @@ function MenuCard({
   category,
   language,
   itemCount,
+  itemLabel,
+  priceLabel,
 }: {
   category: (typeof menuCategories)[number];
   language: MenuLanguage;
   itemCount: string;
+  itemLabel: string;
+  priceLabel: string;
 }) {
+  const priceHeaders =
+    category.items[0]?.prices.map((option) => option.label?.[language] ?? priceLabel) ?? [];
+
   return (
     <article className="menu-card">
       <div className="menu-card-heading">
@@ -49,27 +61,47 @@ function MenuCard({
           <h2>{category.name[language]}</h2>
           <span>{category.items.length} {itemCount}</span>
         </div>
-        <span className="menu-card-mark" aria-hidden="true">✳</span>
+        {category.image && (
+          <Image
+            className="menu-card-photo"
+            src={category.image.src}
+            alt={category.image.alt[language]}
+            width={240}
+            height={160}
+            sizes="(max-width: 700px) 96px, 120px"
+          />
+        )}
       </div>
-      <ul className="menu-items">
-        {category.items.map((menuItem) => (
-          <li className="menu-item" key={menuItem.name.en}>
-            <span className="menu-item-name">{menuItem.name[language]}</span>
-            <span className="menu-item-prices">
-              {menuItem.prices.map((option, index) => (
-                <span className="price-option" key={`${menuItem.name.en}-${index}`}>
-                  {option.label && (
-                    <span className="price-option-label">{option.label[language]}</span>
-                  )}
-                  <span className={option.amount === null ? "price-unavailable" : "price-amount"}>
-                    {option.amount === null ? "—" : `₹${option.amount}`}
-                  </span>
-                </span>
+      <div className="menu-table-wrap">
+        <table className="menu-table" aria-label={category.name[language]}>
+          <thead>
+            <tr>
+              <th scope="col">{itemLabel}</th>
+              {priceHeaders.map((header, index) => (
+                <th scope="col" key={`${header}-${index}`}>{header}</th>
               ))}
-            </span>
-          </li>
-        ))}
-      </ul>
+            </tr>
+          </thead>
+          <tbody>
+            {category.items.map((menuItem) => (
+              <tr key={menuItem.name.en}>
+                <th scope="row">{menuItem.name[language]}</th>
+                {priceHeaders.map((_, index) => {
+                  const amount = menuItem.prices[index]?.amount ?? null;
+                  return (
+                    <td
+                      className={amount === null ? "price-unavailable" : undefined}
+                      key={`${menuItem.name.en}-${index}`}
+                    >
+                      {amount === null ? "—" : `₹${amount}`}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </article>
   );
 }
@@ -90,8 +122,15 @@ export default function Home() {
   return (
     <main className="menu-app">
       <header className="menu-header">
-        <a className="wordmark" href="#menu" aria-label="Tasty Fastfood menu">
-          tasty<span className="wordmark-dot">.</span>
+        <a className="brand-link" href="#menu" aria-label="Tasty Fastfood menu">
+          <Image
+            className="brand-logo"
+            src="/logo.svg"
+            alt="Tasty Fastfood"
+            width={214}
+            height={50}
+            priority
+          />
         </a>
         <div className="header-controls">
           <span className="header-caption">FAST FOOD MENU</span>
@@ -151,8 +190,10 @@ export default function Home() {
             <MenuCard
               category={category}
               itemCount={copy.itemCount}
+              itemLabel={copy.itemLabel}
               key={category.id}
               language={language}
+              priceLabel={copy.priceLabel}
             />
           ))}
         </div>

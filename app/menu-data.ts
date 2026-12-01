@@ -13,6 +13,10 @@ type MenuItem = {
 type MenuCategory = {
   id: string;
   name: { en: string; gu: string };
+  image?: {
+    src: string;
+    alt: { en: string; gu: string };
+  };
   items: MenuItem[];
 };
 
@@ -56,12 +60,16 @@ export const menuCategories: MenuCategory[] = [
     items: [item("Sabudana Vada Tikki", "સાબુદાણા વડાટીકી", price(60))],
   },
   {
-    id: "pizza-heartbase",
-    name: { en: "Pizza · Heartbase", gu: "પીઝા · હાર્ટબેઝ" },
+    id: "pizza-hardbase",
+    name: { en: "Pizza · Hardbase", gu: "પીઝા · હાર્ડબેઝ" },
+    image: {
+      src: "/menu/pizza.jpg",
+      alt: { en: "Vegetable pizza topped with cheese", gu: "ચીઝ અને શાકભાજી સાથેનો પીઝા" },
+    },
     items: [
-      item("Italian Pizza", "ઇટાલીયન પીઝા", price(100, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
-      item("Veg Pizza", "વેજ પીઝા", price(100, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
-      item("Chocolate Pizza", "ચોકલેટ પીઝા", price(100, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
+      item("Italian Pizza", "ઇટાલીયન પીઝા", price(null, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
+      item("Veg Pizza", "વેજ પીઝા", price(null, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
+      item("Chocolate Pizza", "ચોકલેટ પીઝા", price(null, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
     ],
   },
   {
@@ -83,6 +91,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "burger",
     name: { en: "Burger", gu: "બર્ગર" },
+    image: {
+      src: "/menu/burger.jpg",
+      alt: { en: "Vegetarian burger with lettuce and tomato", gu: "લેટિસ અને ટામેટાં સાથેનો વેજ બર્ગર" },
+    },
     items: [
       item("Veg Burger", "વેજ બર્ગર", price(50, "Regular", "રેગ્યુલર"), price(70, "Cheese", "ચીઝ")),
       item("Veg Mayo Burger", "વેજ માયો બર્ગર", price(60, "Regular", "રેગ્યુલર"), price(80, "Cheese", "ચીઝ")),
@@ -138,6 +150,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "sandwich",
     name: { en: "Sandwich", gu: "સેન્ડવીચ" },
+    image: {
+      src: "/menu/sandwich.jpg",
+      alt: { en: "Grilled vegetable sandwiches", gu: "ગ્રીલ કરેલી વેજ સેન્ડવીચ" },
+    },
     items: [
       item("Bread Butter*", "બ્રેડ બટર*", price(30, "Regular", "રેગ્યુલર"), price(40, "Toast", "ટોસ્ટ")),
       item("Chutney Sandwich", "ચટણી સેન્ડવીચ", price(30, "Regular", "રેગ્યુલર"), price(40, "Toast", "ટોસ્ટ")),
@@ -185,6 +201,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "french-fry",
     name: { en: "French Fry", gu: "ફેન્ચ ફ્રાય" },
+    image: {
+      src: "/menu/fries.jpg",
+      alt: { en: "Golden French fries", gu: "કરકરા ફ્રેન્ચ ફ્રાય" },
+    },
     items: [
       item("Salted French Fry", "સોલ્ટેડ ફેન્ચ ફ્રાય", price(50)),
       item("Chaat Masala French Fry", "ચાટ મસાલા ફેન્ચ ફ્રાય", price(50)),
@@ -195,6 +215,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "momos",
     name: { en: "Momos · 5 pcs, fried", gu: "મોમોસ · 5 નંગ, ફ્રાય" },
+    image: {
+      src: "/menu/momos.jpg",
+      alt: { en: "A plate of momos and dumplings", gu: "મોમોસ અને ડમ્પલિંગ્સની પ્લેટ" },
+    },
     items: [
       item("Veg Momos", "વેજ મોમોસ", price(70)),
       item("Schezwan Momos", "સેજવાન મોમોસ", price(70)),

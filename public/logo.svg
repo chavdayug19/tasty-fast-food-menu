@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 78" fill="none">
+  <circle cx="39" cy="39" r="35" fill="#FFD91A" stroke="#FFF1A3" stroke-width="2"/>
+  <path d="M21 37c0-10 8-18 18-18s18 8 18 18H21Z" fill="#171617"/>
+  <path d="M23 39h32v5H23z" fill="#E95B39"/>
+  <path d="M22 46c4-3 7 3 11 0s7 3 11 0 7 3 11 0v5H22v-5Z" fill="#648D42"/>
+  <path d="M23 53h32c-2 7-7 10-16 10s-14-3-16-10Z" fill="#171617"/>
+  <circle cx="31" cy="29" r="1.5" fill="#FFD91A"/>
+  <circle cx="39" cy="25" r="1.5" fill="#FFD91A"/>
+  <circle cx="47" cy="29" r="1.5" fill="#FFD91A"/>
+  <text x="88" y="46" fill="#FFD91A" font-family="Arial, sans-serif" font-size="35" font-weight="800" letter-spacing="-1">TASTY</text>
+  <text x="90" y="64" fill="#F5F1E8" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="4">FASTFOOD</text>
+</svg>

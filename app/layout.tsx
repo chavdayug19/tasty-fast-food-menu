@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Tasty Fastfood — Good food, good mood",
   description:
     "Discover Tasty Fastfood and browse our menu in English or Gujarati.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
