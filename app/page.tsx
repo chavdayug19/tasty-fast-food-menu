@@ -61,16 +61,14 @@ function MenuCard({
           <h2>{category.name[language]}</h2>
           <span>{category.items.length} {itemCount}</span>
         </div>
-        {category.image && (
-          <Image
-            className="menu-card-photo"
-            src={category.image.src}
-            alt={category.image.alt[language]}
-            width={240}
-            height={160}
-            sizes="(max-width: 700px) 96px, 120px"
-          />
-        )}
+        <Image
+          className="menu-card-photo"
+          src={category.image.src}
+          alt={category.image.alt[language]}
+          width={280}
+          height={180}
+          sizes="(max-width: 700px) 112px, 140px"
+        />
       </div>
       <div className="menu-table-wrap">
         <table className="menu-table" aria-label={category.name[language]}>

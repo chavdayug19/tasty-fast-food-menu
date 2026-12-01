@@ -13,7 +13,7 @@ type MenuItem = {
 type MenuCategory = {
   id: string;
   name: { en: string; gu: string };
-  image?: {
+  image: {
     src: string;
     alt: { en: string; gu: string };
   };
@@ -35,6 +35,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "dabeli",
     name: { en: "Dabeli", gu: "દાબેલી" },
+    image: {
+      src: "/menu/vada-pav.jpg",
+      alt: { en: "Indian potato-filled bun snack", gu: "બટાકા ભરેલા બનનો ભારતીય નાસ્તો" },
+    },
     items: [
       item("Dabeli", "દાબેલી", price(25, "Oil", "ઓઈલ"), price(30, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
       item("Mayonnaise Dabeli", "માયોનિઝ દાબેલી", price(null, "Oil", "ઓઈલ"), price(40, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
@@ -43,6 +47,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "puff",
     name: { en: "Puff", gu: "પફ" },
+    image: {
+      src: "/menu/puff.jpg",
+      alt: { en: "Golden savory Indian pastries", gu: "સોનેરી તળેલી ભારતીય પેસ્ટ્રી" },
+    },
     items: [
       item("Regular Puff", "રેગ્યુલર પફ", price(20, "Regular", "રેગ્યુલર"), price(30, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
       item("Chinese Puff", "ચાઇનીજ પફ", price(30, "Regular", "રેગ્યુલર"), price(40, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
@@ -57,6 +65,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "farali",
     name: { en: "Farali", gu: "ફરાળી" },
+    image: {
+      src: "/menu/farali.jpg",
+      alt: { en: "Golden Indian potato tikki served with chutney", gu: "ચટણી સાથે પીરસેલી ભારતીય બટાકાની ટિક્કી" },
+    },
     items: [item("Sabudana Vada Tikki", "સાબુદાણા વડાટીકી", price(60))],
   },
   {
@@ -67,14 +79,18 @@ export const menuCategories: MenuCategory[] = [
       alt: { en: "Vegetable pizza topped with cheese", gu: "ચીઝ અને શાકભાજી સાથેનો પીઝા" },
     },
     items: [
-      item("Italian Pizza", "ઇટાલીયન પીઝા", price(null, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
-      item("Veg Pizza", "વેજ પીઝા", price(null, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
-      item("Chocolate Pizza", "ચોકલેટ પીઝા", price(null, "Cheese", "ચીઝ"), price(120, "Double Cheese", "ડબલ ચીઝ")),
+      item("Italian Pizza", "ઇટાલીયન પીઝા", price(120, "Cheese", "ચીઝ")),
+      item("Veg Pizza", "વેજ પીઝા", price(120, "Cheese", "ચીઝ")),
+      item("Chocolate Pizza", "ચોકલેટ પીઝા", price(120, "Cheese", "ચીઝ")),
     ],
   },
   {
     id: "pizza-soft-base",
     name: { en: "Pizza · Soft Base & Cheese Bake", gu: "પીઝા · સોફ્ટ બેઝ અને ચીઝ બેક" },
+    image: {
+      src: "/menu/pizza-soft-base.jpg",
+      alt: { en: "Vegetable pizza topped with cheese", gu: "ચીઝ સાથેનો શાકભાજી પીઝા" },
+    },
     items: [
       item("Margherita", "માર્ગરીટા", price(100)),
       item("Sweet Corn Pizza", "સ્વીટ કોન પીઝા", price(110)),
@@ -92,8 +108,8 @@ export const menuCategories: MenuCategory[] = [
     id: "burger",
     name: { en: "Burger", gu: "બર્ગર" },
     image: {
-      src: "/menu/burger.jpg",
-      alt: { en: "Vegetarian burger with lettuce and tomato", gu: "લેટિસ અને ટામેટાં સાથેનો વેજ બર્ગર" },
+      src: "/menu/burger-user.png",
+      alt: { en: "Burger with lettuce, tomato, and cheese", gu: "લેટિસ, ટામેટાં અને ચીઝ સાથેનો બર્ગર" },
     },
     items: [
       item("Veg Burger", "વેજ બર્ગર", price(50, "Regular", "રેગ્યુલર"), price(70, "Cheese", "ચીઝ")),
@@ -106,6 +122,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "garlic-bread",
     name: { en: "Garlic Bread · 4 pcs", gu: "ગાર્લીક બ્રેડ · 4 નંગ" },
+    image: {
+      src: "/menu/garlic-bread.jpg",
+      alt: { en: "Freshly baked garlic bread", gu: "તાજી બેક કરેલી ગાર્લીક બ્રેડ" },
+    },
     items: [
       item("Plain Garlic Bread", "પ્લેન ગાર્લીક બ્રેડ", price(100)),
       item("Cheese Garlic Bread", "ચીઝ ગાર્લીક બ્રેડ", price(120)),
@@ -115,6 +135,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "slice",
     name: { en: "Slice", gu: "સ્લાઇસ" },
+    image: {
+      src: "/menu/slice.jpg",
+      alt: { en: "Slices of toasted bread", gu: "ટોસ્ટ કરેલી બ્રેડની સ્લાઇસ" },
+    },
     items: [
       item("Butter Slice", "બટર સ્લાઇસ", price(20)),
       item("Butter Jam Slice", "બટર જામ સ્લાઇસ", price(20)),
@@ -128,6 +152,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "maska-bun",
     name: { en: "Maska Bun", gu: "મસ્કાબન" },
+    image: {
+      src: "/menu/maska-bun.jpg",
+      alt: { en: "Soft golden bread buns", gu: "નરમ સોનેરી બન" },
+    },
     items: [
       item("Butter Maska Bun", "બટર મસ્કાબન", price(20)),
       item("Butter Jam Maska Bun", "બટરજામ મસ્કાબન", price(30)),
@@ -140,6 +168,10 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "vada-pav",
     name: { en: "Vada Pav", gu: "વડાપાંઉ" },
+    image: {
+      src: "/menu/vada-pav.jpg",
+      alt: { en: "Vada pav with chutneys", gu: "ચટણી સાથેનો વડાપાંઉ" },
+    },
     items: [
       item("Vada Pav", "વડાપાંઉ", price(30, "Oil", "ઓઈલ"), price(40, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
       item("Schezwan Vada Pav", "સેઝવાન વડાપાંઉ", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
@@ -166,8 +198,8 @@ export const menuCategories: MenuCategory[] = [
       item("Cheese Sandwich", "ચીઝ સેન્ડવીચ", price(50, "Regular", "રેગ્યુલર"), price(70, "Toast", "ટોસ્ટ")),
       item("Cheese Jam Sandwich", "ચીઝ જામ સેન્ડવીચ", price(50, "Regular", "રેગ્યુલર"), price(null, "Toast", "ટોસ્ટ")),
       item("Cheese Chocolate", "ચીઝ ચોકલેટ", price(50, "Regular", "રેગ્યુલર"), price(null, "Toast", "ટોસ્ટ")),
-      item("Veg Cheese Sandwich", "વેજ. ચીઝ સેન્ડવીચ", price(50, "Regular", "રેગ્યુલર"), price(80, "Toast", "ટોસ્ટ")),
-      item("Aloo Cheese Sandwich", "આલુ ચીઝ સેન્ડવીચ", price(50, "Regular", "રેગ્યુલર"), price(80, "Toast", "ટોસ્ટ")),
+      item("Veg Cheese Sandwich", "વેજ. ચીઝ સેન્ડવીચ", price(60, "Regular", "રેગ્યુલર"), price(80, "Toast", "ટોસ્ટ")),
+      item("Aloo Cheese Sandwich", "આલુ ચીઝ સેન્ડવીચ", price(60, "Regular", "રેગ્યુલર"), price(80, "Toast", "ટોસ્ટ")),
       item("Mexican Cheese Sandwich", "મેક્સીકન ચીઝ સેન્ડવીચ", price(null, "Regular", "રેગ્યુલર"), price(90, "Toast", "ટોસ્ટ")),
       item("Cheese Chilli Sandwich", "ચીઝ ચીલ્લી સેન્ડવીચ", price(null, "Regular", "રેગ્યુલર"), price(90, "Toast", "ટોસ્ટ")),
       item("Cheese Tandoori Paneer", "ચીઝ તંદુરી પનીર", price(null, "Regular", "રેગ્યુલર"), price(90, "Toast", "ટોસ્ટ")),
@@ -178,7 +210,11 @@ export const menuCategories: MenuCategory[] = [
   },
   {
     id: "jumbo-grill",
-    name: { en: "Jumbo Grill · 3 layers", gu: "જમ્બો ગ્રીલ · 3 લેયર" },
+    name: { en: "Jumbo Grill Sandwich · 3 layers", gu: "જમ્બો ગ્રીલ સેન્ડવીચ · 3 લેયર" },
+    image: {
+      src: "/menu/jumbo-grill.jpg",
+      alt: { en: "Grilled club sandwiches cut into triangles", gu: "ત્રિકોણમાં કાપેલી ગ્રીલ્ડ ક્લબ સેન્ડવીચ" },
+    },
     items: [
       item("Club Sandwich", "કલ્બ સેન્ડવીચ", price(120)),
       item("Tandoori Paneer Club", "તંદુરી પનીર કલ્બ", price(140)),
@@ -186,15 +222,19 @@ export const menuCategories: MenuCategory[] = [
       item("Italian Sandwich", "ઇટાલીયન સેન્ડવીચ", price(140)),
       item("American Club", "અમેરીકન કલ્બ", price(140)),
       item("Jungli Club", "જંગલી કલ્બ", price(140)),
-      item("Special Tasty Sandwich", "સ્પે. ટેસ્ટી સેન્ડવીચ", price(150)),
+      item("Special Tasty Sandwich", "સ્પે. ટેસ્ટી સેન્ડવીચ", price(160)),
     ],
   },
   {
     id: "bhel",
     name: { en: "Bhel", gu: "ભેળ" },
+    image: {
+      src: "/menu/bhel.jpg",
+      alt: { en: "Puffed rice bhel with fresh toppings", gu: "તાજા ટોપિંગ્સ સાથેની મમરા ભેળ" },
+    },
     items: [
-      item("Special Bhel", "સ્પે. ભેળ", price(40, "Regular", "રેગ્યુલર"), price(50, "Cheese", "ચીઝ")),
-      item("Jain Bhel", "જૈન ભેળ", price(40, "Regular", "રેગ્યુલર"), price(50, "Cheese", "ચીઝ")),
+      item("Special Bhel", "સ્પે. ભેળ", price(40, "Regular", "રેગ્યુલર"), price(60, "Cheese", "ચીઝ")),
+      item("Jain Bhel", "જૈન ભેળ", price(40, "Regular", "રેગ્યુલર"), price(60, "Cheese", "ચીઝ")),
       item("Farali Bhel", "ફરાળી ભેળ", price(50, "Regular", "રેગ્યુલર"), price(70, "Cheese", "ચીઝ")),
     ],
   },
@@ -206,8 +246,8 @@ export const menuCategories: MenuCategory[] = [
       alt: { en: "Golden French fries", gu: "કરકરા ફ્રેન્ચ ફ્રાય" },
     },
     items: [
-      item("Salted French Fry", "સોલ્ટેડ ફેન્ચ ફ્રાય", price(50)),
-      item("Chaat Masala French Fry", "ચાટ મસાલા ફેન્ચ ફ્રાય", price(50)),
+      item("Salted French Fry", "સોલ્ટેડ ફેન્ચ ફ્રાય", price(60)),
+      item("Chaat Masala French Fry", "ચાટ મસાલા ફેન્ચ ફ્રાય", price(60)),
       item("Peri Peri French Fry", "પેરીપેરી ફેન્ચ ફ્રાય", price(70)),
       item("Masala French Fry", "મસાલા ફેન્ચ ફ્રાય", price(70)),
     ],
