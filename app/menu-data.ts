@@ -36,8 +36,8 @@ export const menuCategories: MenuCategory[] = [
     id: "dabeli",
     name: { en: "Dabeli", gu: "દાબેલી" },
     image: {
-      src: "/menu/vada-pav.jpg",
-      alt: { en: "Indian potato-filled bun snack", gu: "બટાકા ભરેલા બનનો ભારતીય નાસ્તો" },
+      src: "/menu/dabeli-user.png",
+      alt: { en: "Dabeli bun filled with spiced potato, sev, and pomegranate", gu: "મસાલેદાર બટાકા, સેવ અને દાડમથી ભરેલી દાબેલી" },
     },
     items: [
       item("Dabeli", "દાબેલી", price(25, "Oil", "ઓઈલ"), price(30, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
@@ -48,8 +48,8 @@ export const menuCategories: MenuCategory[] = [
     id: "puff",
     name: { en: "Puff", gu: "પફ" },
     image: {
-      src: "/menu/puff.jpg",
-      alt: { en: "Golden savory Indian pastries", gu: "સોનેરી તળેલી ભારતીય પેસ્ટ્રી" },
+      src: "/menu/puff-user.png",
+      alt: { en: "Flaky puff pastry served with chutney", gu: "ચટણી સાથે પીરસેલી પડવાળી પફ પેસ્ટ્રી" },
     },
     items: [
       item("Regular Puff", "રેગ્યુલર પફ", price(20, "Regular", "રેગ્યુલર"), price(30, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
@@ -123,8 +123,8 @@ export const menuCategories: MenuCategory[] = [
     id: "garlic-bread",
     name: { en: "Garlic Bread · 4 pcs", gu: "ગાર્લીક બ્રેડ · 4 નંગ" },
     image: {
-      src: "/menu/garlic-bread.jpg",
-      alt: { en: "Freshly baked garlic bread", gu: "તાજી બેક કરેલી ગાર્લીક બ્રેડ" },
+      src: "/menu/garlic-bread-user.png",
+      alt: { en: "Toasted garlic bread slices with herbs", gu: "જડીબુટ્ટીઓ સાથે ટોસ્ટ કરેલી ગાર્લીક બ્રેડની સ્લાઇસ" },
     },
     items: [
       item("Plain Garlic Bread", "પ્લેન ગાર્લીક બ્રેડ", price(100)),
@@ -153,8 +153,8 @@ export const menuCategories: MenuCategory[] = [
     id: "maska-bun",
     name: { en: "Maska Bun", gu: "મસ્કાબન" },
     image: {
-      src: "/menu/maska-bun.jpg",
-      alt: { en: "Soft golden bread buns", gu: "નરમ સોનેરી બન" },
+      src: "/menu/maska-bun-user.png",
+      alt: { en: "Sliced maska bun with butter", gu: "બટર લગાવેલું કાપેલું મસ્કા બન" },
     },
     items: [
       item("Butter Maska Bun", "બટર મસ્કાબન", price(20)),
