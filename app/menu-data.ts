@@ -72,6 +72,33 @@ export const menuCategories: MenuCategory[] = [
     items: [item("Sabudana Vada Tikki", "સાબુદાણા વડાટીકી", price(60))],
   },
   {
+    id: "vada-pav",
+    name: { en: "Vada Pav", gu: "વડાપાંઉ" },
+    image: {
+      src: "/menu/vada-pav.jpg",
+      alt: { en: "Vada pav with chutneys", gu: "ચટણી સાથેનો વડાપાંઉ" },
+    },
+    items: [
+      item("Vada Pav", "વડાપાંઉ", price(30, "Oil", "ઓઈલ"), price(40, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
+      item("Schezwan Vada Pav", "સેઝવાન વડાપાંઉ", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
+      item("Tandoori Vada Pav", "તંદુરી વડાપાં.", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
+      item("Mayonnaise Vada Pav", "માયોનિઝ વડાપાંઉ", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
+    ],
+  },
+  {
+    id: "bhel",
+    name: { en: "Bhel", gu: "ભેળ" },
+    image: {
+      src: "/menu/bhel.jpg",
+      alt: { en: "Puffed rice bhel with fresh toppings", gu: "તાજા ટોપિંગ્સ સાથેની મમરા ભેળ" },
+    },
+    items: [
+      item("Special Bhel", "સ્પે. ભેળ", price(40, "Regular", "રેગ્યુલર"), price(60, "Cheese", "ચીઝ")),
+      item("Jain Bhel", "જૈન ભેળ", price(40, "Regular", "રેગ્યુલર"), price(60, "Cheese", "ચીઝ")),
+      item("Farali Bhel", "ફરાળી ભેળ", price(50, "Regular", "રેગ્યુલર"), price(70, "Cheese", "ચીઝ")),
+    ],
+  },
+  {
     id: "pizza-hardbase",
     name: { en: "Pizza · Hardbase", gu: "પીઝા · હાર્ડબેઝ" },
     image: {
@@ -117,66 +144,6 @@ export const menuCategories: MenuCategory[] = [
       item("Tandoori Burger", "તંદુરી બર્ગર", price(60, "Regular", "રેગ્યુલર"), price(80, "Cheese", "ચીઝ")),
       item("Schezwan Burger", "સેજવાન બર્ગર", price(60, "Regular", "રેગ્યુલર"), price(80, "Cheese", "ચીઝ")),
       item("Garlic Burger", "ગાર્લીક બર્ગર", price(60, "Regular", "રેગ્યુલર"), price(80, "Cheese", "ચીઝ")),
-    ],
-  },
-  {
-    id: "garlic-bread",
-    name: { en: "Garlic Bread · 4 pcs", gu: "ગાર્લીક બ્રેડ · 4 નંગ" },
-    image: {
-      src: "/menu/garlic-bread-user.png",
-      alt: { en: "Toasted garlic bread slices with herbs", gu: "જડીબુટ્ટીઓ સાથે ટોસ્ટ કરેલી ગાર્લીક બ્રેડની સ્લાઇસ" },
-    },
-    items: [
-      item("Plain Garlic Bread", "પ્લેન ગાર્લીક બ્રેડ", price(100)),
-      item("Cheese Garlic Bread", "ચીઝ ગાર્લીક બ્રેડ", price(120)),
-      item("Special Tasty Garlic Bread", "સ્પે. ટેસ્ટી ગાર્લીક બ્રેડ", price(140)),
-    ],
-  },
-  {
-    id: "slice",
-    name: { en: "Slice", gu: "સ્લાઇસ" },
-    image: {
-      src: "/menu/slice.jpg",
-      alt: { en: "Slices of toasted bread", gu: "ટોસ્ટ કરેલી બ્રેડની સ્લાઇસ" },
-    },
-    items: [
-      item("Butter Slice", "બટર સ્લાઇસ", price(20)),
-      item("Butter Jam Slice", "બટર જામ સ્લાઇસ", price(20)),
-      item("Shingsev Slice", "શીંગસેવ સ્લાઇસ", price(20)),
-      item("Butter Jam Shingsev Slice", "બટરજામ શીંગસેવ સ્લાઇસ", price(30)),
-      item("Chocolate Slice", "ચોકલેટ સ્લાઇસ", price(30)),
-      item("Cheese Slice", "ચીઝ સ્લાઇસ", price(30)),
-      item("Cheese Jam / Cheese Chocolate Slice", "ચીઝ જામ / ચીઝ ચોકલેટ સ્લાઇસ", price(40)),
-    ],
-  },
-  {
-    id: "maska-bun",
-    name: { en: "Maska Bun", gu: "મસ્કાબન" },
-    image: {
-      src: "/menu/maska-bun-user.png",
-      alt: { en: "Sliced maska bun with butter", gu: "બટર લગાવેલું કાપેલું મસ્કા બન" },
-    },
-    items: [
-      item("Butter Maska Bun", "બટર મસ્કાબન", price(20)),
-      item("Butter Jam Maska Bun", "બટરજામ મસ્કાબન", price(30)),
-      item("Chocolate Maska Bun", "ચોકલેટ મસ્કાબન", price(40)),
-      item("Cheese Maska Bun", "ચીઝ મસ્કાબન", price(50)),
-      item("Cheese Jam Maska Bun", "ચીઝ જામ મસ્કાબન", price(60)),
-      item("Cheese Chocolate Maska Bun", "ચીઝ ચોકલેટ મસ્કાબન", price(60)),
-    ],
-  },
-  {
-    id: "vada-pav",
-    name: { en: "Vada Pav", gu: "વડાપાંઉ" },
-    image: {
-      src: "/menu/vada-pav.jpg",
-      alt: { en: "Vada pav with chutneys", gu: "ચટણી સાથેનો વડાપાંઉ" },
-    },
-    items: [
-      item("Vada Pav", "વડાપાંઉ", price(30, "Oil", "ઓઈલ"), price(40, "Butter", "બટર"), price(50, "Cheese", "ચીઝ")),
-      item("Schezwan Vada Pav", "સેઝવાન વડાપાંઉ", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
-      item("Tandoori Vada Pav", "તંદુરી વડાપાં.", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
-      item("Mayonnaise Vada Pav", "માયોનિઝ વડાપાંઉ", price(null, "Oil", "ઓઈલ"), price(50, "Butter", "બટર"), price(60, "Cheese", "ચીઝ")),
     ],
   },
   {
@@ -226,16 +193,49 @@ export const menuCategories: MenuCategory[] = [
     ],
   },
   {
-    id: "bhel",
-    name: { en: "Bhel", gu: "ભેળ" },
+    id: "garlic-bread",
+    name: { en: "Garlic Bread · 4 pcs", gu: "ગાર્લીક બ્રેડ · 4 નંગ" },
     image: {
-      src: "/menu/bhel.jpg",
-      alt: { en: "Puffed rice bhel with fresh toppings", gu: "તાજા ટોપિંગ્સ સાથેની મમરા ભેળ" },
+      src: "/menu/garlic-bread-user.png",
+      alt: { en: "Toasted garlic bread slices with herbs", gu: "જડીબુટ્ટીઓ સાથે ટોસ્ટ કરેલી ગાર્લીક બ્રેડની સ્લાઇસ" },
     },
     items: [
-      item("Special Bhel", "સ્પે. ભેળ", price(40, "Regular", "રેગ્યુલર"), price(60, "Cheese", "ચીઝ")),
-      item("Jain Bhel", "જૈન ભેળ", price(40, "Regular", "રેગ્યુલર"), price(60, "Cheese", "ચીઝ")),
-      item("Farali Bhel", "ફરાળી ભેળ", price(50, "Regular", "રેગ્યુલર"), price(70, "Cheese", "ચીઝ")),
+      item("Plain Garlic Bread", "પ્લેન ગાર્લીક બ્રેડ", price(100)),
+      item("Cheese Garlic Bread", "ચીઝ ગાર્લીક બ્રેડ", price(120)),
+      item("Special Tasty Garlic Bread", "સ્પે. ટેસ્ટી ગાર્લીક બ્રેડ", price(140)),
+    ],
+  },
+  {
+    id: "slice",
+    name: { en: "Slice", gu: "સ્લાઇસ" },
+    image: {
+      src: "/menu/slice.jpg",
+      alt: { en: "Slices of toasted bread", gu: "ટોસ્ટ કરેલી બ્રેડની સ્લાઇસ" },
+    },
+    items: [
+      item("Butter Slice", "બટર સ્લાઇસ", price(20)),
+      item("Butter Jam Slice", "બટર જામ સ્લાઇસ", price(20)),
+      item("Shingsev Slice", "શીંગસેવ સ્લાઇસ", price(20)),
+      item("Butter Jam Shingsev Slice", "બટરજામ શીંગસેવ સ્લાઇસ", price(30)),
+      item("Chocolate Slice", "ચોકલેટ સ્લાઇસ", price(30)),
+      item("Cheese Slice", "ચીઝ સ્લાઇસ", price(30)),
+      item("Cheese Jam / Cheese Chocolate Slice", "ચીઝ જામ / ચીઝ ચોકલેટ સ્લાઇસ", price(40)),
+    ],
+  },
+  {
+    id: "maska-bun",
+    name: { en: "Maska Bun", gu: "મસ્કાબન" },
+    image: {
+      src: "/menu/maska-bun-user.png",
+      alt: { en: "Sliced maska bun with butter", gu: "બટર લગાવેલું કાપેલું મસ્કા બન" },
+    },
+    items: [
+      item("Butter Maska Bun", "બટર મસ્કાબન", price(20)),
+      item("Butter Jam Maska Bun", "બટરજામ મસ્કાબન", price(30)),
+      item("Chocolate Maska Bun", "ચોકલેટ મસ્કાબન", price(40)),
+      item("Cheese Maska Bun", "ચીઝ મસ્કાબન", price(50)),
+      item("Cheese Jam Maska Bun", "ચીઝ જામ મસ્કાબન", price(60)),
+      item("Cheese Chocolate Maska Bun", "ચીઝ ચોકલેટ મસ્કાબન", price(60)),
     ],
   },
   {
